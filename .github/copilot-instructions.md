@@ -24,13 +24,13 @@ conflicts and follow this approved MVP rather than implementing deferred feature
 
 ## Stack and current implementation
 
-Installed: Next.js App Router, React, TypeScript, Tailwind CSS,
-ESLint, and Prettier. Use npm and preserve package-lock.json.
+Configured: Next.js App Router, React, TypeScript, Tailwind CSS, ESLint,
+Prettier, Neon PostgreSQL, and Prisma. Use npm and preserve
+package-lock.json.
 
-Planned, not yet configured: PostgreSQL, Prisma, and Auth.js.
-Do not claim these integrations work until implemented and verified.
-Do not introduce alternative frameworks or database providers without
-a team decision.
+Auth.js is planned, not yet configured. Do not claim authentication works
+until implemented and verified. Do not introduce alternative frameworks or
+database providers without a team decision.
 
 Read AGENTS.md and the relevant documentation in
 node_modules/next/dist/docs/ before writing Next.js code.

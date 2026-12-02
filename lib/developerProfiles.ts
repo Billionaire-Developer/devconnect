@@ -1,65 +1,68 @@
+import "server-only";
+
+import { io } from "next/cache";
+import { cache } from "react";
+import { prisma } from "@/lib/prisma";
 import type { PublicDeveloperProfile } from "@/types/developerProfile";
 
-export const sampleDeveloperProfiles: PublicDeveloperProfile[] = [
-  {
-    id: "maya-patel",
-    name: "Maya Patel",
-    title: "Full-Stack Web Developer",
-    bio: "Builds accessible web applications for small businesses, with a focus on reliable APIs and thoughtful user experiences.",
-    skills: ["Next.js", "TypeScript", "PostgreSQL"],
-    yearsOfExperience: 7,
-    availability: "AVAILABLE",
-    portfolioLinks: ["https://example.com/maya-patel"],
-  },
-  {
-    id: "leo-martinez",
-    name: "Leo Martinez",
-    title: "Frontend Engineer",
-    bio: "Creates responsive, polished interfaces and design systems for product teams.",
-    skills: ["React", "TypeScript", "Tailwind CSS"],
-    yearsOfExperience: 5,
-    availability: "BUSY",
-    portfolioLinks: ["https://example.com/leo-martinez"],
-  },
-  {
-    id: "noor-hassan",
-    name: "Noor Hassan",
-    title: "Backend Developer",
-    bio: "Designs secure services and data models for growing applications and internal tools.",
-    skills: ["Node.js", "PostgreSQL", "API Design"],
-    yearsOfExperience: 9,
-    availability: "AVAILABLE",
-    portfolioLinks: ["https://example.com/noor-hassan"],
-  },
-  {
-    id: "jordan-chen",
-    name: "Jordan Chen",
-    title: "Mobile and Web Developer",
-    bio: "Develops cross-platform products with consistent experiences across desktop and mobile.",
-    skills: ["React", "React Native", "TypeScript"],
-    yearsOfExperience: 4,
-    availability: "UNAVAILABLE",
-    portfolioLinks: ["https://example.com/jordan-chen"],
-  },
-];
+const publicProfileSelect = {
+  id: true,
+  displayName: true,
+  professionalTitle: true,
+  bio: true,
+  skills: true,
+  yearsOfExperience: true,
+  availability: true,
+  portfolioLinks: true,
+} as const;
 
-export function getPublicDeveloperProfiles(): PublicDeveloperProfile[] {
-  return sampleDeveloperProfiles;
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function toPublicDeveloperProfile(profile: {
+  id: string;
+  displayName: string;
+  professionalTitle: string;
+  bio: string;
+  skills: string[];
+  yearsOfExperience: number;
+  availability: PublicDeveloperProfile["availability"];
+  portfolioLinks: string[];
+}): PublicDeveloperProfile {
+  return {
+    id: profile.id,
+    name: profile.displayName,
+    title: profile.professionalTitle,
+    bio: profile.bio,
+    skills: profile.skills,
+    yearsOfExperience: profile.yearsOfExperience,
+    availability: profile.availability,
+    portfolioLinks: profile.portfolioLinks,
+  };
 }
 
-export function getPublicDeveloperProfile(
-  id: string,
-): PublicDeveloperProfile | undefined {
-  return sampleDeveloperProfiles.find((profile) => profile.id === id);
-}
+export const getPublicDeveloperProfiles = cache(async () => {
+  await io();
 
-export function filterPublicDeveloperProfiles(
-  profiles: PublicDeveloperProfile[],
-  skill: string,
-): PublicDeveloperProfile[] {
-  if (!skill || skill === "All") {
-    return profiles;
+  const profiles = await prisma.developerProfile.findMany({
+    select: publicProfileSelect,
+    orderBy: { displayName: "asc" },
+  });
+
+  return profiles.map(toPublicDeveloperProfile);
+});
+
+export const getPublicDeveloperProfile = cache(async (id: string) => {
+  if (!uuidPattern.test(id)) {
+    return null;
   }
 
-  return profiles.filter((profile) => profile.skills.includes(skill));
-}
+  await io();
+
+  const profile = await prisma.developerProfile.findUnique({
+    where: { id },
+    select: publicProfileSelect,
+  });
+
+  return profile ? toPublicDeveloperProfile(profile) : null;
+});

@@ -2,26 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import {
-  getPublicDeveloperProfile,
-  getPublicDeveloperProfiles,
-} from "@/lib/developerProfiles";
+import { getPublicDeveloperProfile } from "@/lib/developerProfiles";
 
 type DeveloperProfilePageProps = {
   params: Promise<{ id: string }>;
 };
 
-export function generateStaticParams() {
-  return getPublicDeveloperProfiles().map((developer) => ({
-    id: developer.id,
-  }));
-}
-
 export async function generateMetadata({
   params,
 }: DeveloperProfilePageProps): Promise<Metadata> {
   const { id } = await params;
-  const developer = getPublicDeveloperProfile(id);
+  const developer = await getPublicDeveloperProfile(id);
 
   return {
     title: developer
@@ -30,11 +21,9 @@ export async function generateMetadata({
   };
 }
 
-async function DeveloperProfile({
-  params,
-}: DeveloperProfilePageProps) {
+async function DeveloperProfile({ params }: DeveloperProfilePageProps) {
   const { id } = await params;
-  const developer = getPublicDeveloperProfile(id);
+  const developer = await getPublicDeveloperProfile(id);
 
   if (!developer) {
     notFound();
@@ -53,7 +42,7 @@ async function DeveloperProfile({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-              Sample profile
+              Public developer profile
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
               {developer.name}

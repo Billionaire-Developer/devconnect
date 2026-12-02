@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { PublicDeveloperProfile } from "@/types/developerProfile";
-import { filterPublicDeveloperProfiles } from "@/lib/developerProfiles";
+import { filterPublicDeveloperProfiles } from "@/lib/filterDeveloperProfiles";
 import { DeveloperCard } from "@/components/developers/DeveloperCard";
 
 type DeveloperDirectoryProps = {
@@ -51,7 +51,19 @@ export function DeveloperDirectory({ developers }: DeveloperDirectoryProps) {
         </div>
       </div>
 
-      {filteredDevelopers.length === 0 ? (
+      {developers.length === 0 ? (
+        <div
+          role="status"
+          className="rounded-2xl border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700"
+        >
+          <h2 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+            No developer profiles yet
+          </h2>
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            Public developer profiles will appear here when they are available.
+          </p>
+        </div>
+      ) : filteredDevelopers.length === 0 ? (
         <div
           role="status"
           className="rounded-2xl border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700"
