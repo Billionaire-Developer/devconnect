@@ -25,12 +25,14 @@ conflicts and follow this approved MVP rather than implementing deferred feature
 ## Stack and current implementation
 
 Configured: Next.js App Router, React, TypeScript, Tailwind CSS, ESLint,
-Prettier, Neon PostgreSQL, and Prisma. Use npm and preserve
-package-lock.json.
+Prettier, Neon PostgreSQL, Prisma, and Auth.js v5 Credentials with JWT
+sessions. Registration uses bcryptjs and Zod validation. Use npm and
+preserve package-lock.json.
 
-Auth.js is planned, not yet configured. Do not claim authentication works
-until implemented and verified. Do not introduce alternative frameworks or
-database providers without a team decision.
+Authentication requires a local `AUTH_SECRET` and a configured database.
+The authentication flow has not been verified against live database records.
+Do not introduce alternative frameworks or database providers without a
+team decision.
 
 Read AGENTS.md and the relevant documentation in
 node_modules/next/dist/docs/ before writing Next.js code.
