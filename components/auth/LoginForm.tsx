@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { loginAction } from "@/app/actions/auth";
 import { initialAuthFormState } from "@/types/auth";
 
@@ -14,7 +14,11 @@ export function LoginForm({ registered }: LoginFormProps) {
     loginAction,
     initialAuthFormState,
   );
-
+  useEffect(() => {
+  if (state.status === "success") {
+    window.location.replace("/dashboard");
+  }
+  }, [state.status]);
   return (
     <form action={formAction} className="mt-6 space-y-5">
       {registered && (
@@ -92,7 +96,7 @@ export function LoginForm({ registered }: LoginFormProps) {
 
       <button
         type="submit"
-        disabled={isPending}
+        disabled={isPending || state.status === "success"}
         className="w-full rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? "Signing in..." : "Sign in"}

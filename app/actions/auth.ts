@@ -131,6 +131,7 @@ export async function loginAction(
     await signIn("credentials", {
       email: parsed.data.email,
       password: parsed.data.password,
+      redirect: false,
       redirectTo: "/dashboard",
     });
   } catch (error) {
@@ -150,11 +151,10 @@ export async function loginAction(
 
     throw error;
   }
-
-  return {
-    status: "error",
-    message: "Sign in could not be completed. Please try again.",
-  };
+    return {
+    status: "success",
+    message: "",
+  };  
 }
 
 export async function logoutAction(): Promise<void> {

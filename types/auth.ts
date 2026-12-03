@@ -1,5 +1,5 @@
 export type AuthFormState = {
-  status: "idle" | "error";
+  status: "idle" | "error" | "success";
   message: string;
   fieldErrors?: Partial<
     Record<"email" | "password" | "confirmPassword" | "role", string>

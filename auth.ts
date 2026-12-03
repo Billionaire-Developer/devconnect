@@ -2,7 +2,7 @@ import "server-only";
 
 import { compare } from "bcryptjs";
 import Credentials from "next-auth/providers/credentials";
-import NextAuth from "next-auth";
+import NextAuth, { AuthError } from "next-auth";
 import { z } from "zod";
 import type { UserRole } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -85,8 +85,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   logger: {
-    error() {
-      console.error("[auth] An authentication operation failed.");
-    },
+  error(error) {
+    const errorType =
+      error instanceof AuthError ? error.type : error.name;
+
+    console.error("[auth] Error type:", errorType);
   },
+},
 });
