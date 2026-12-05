@@ -85,11 +85,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   logger: {
-  error(error) {
-    const errorType =
-      error instanceof AuthError ? error.type : error.name;
+    error(error) {
+      const errorType = error instanceof AuthError ? error.type : error.name;
 
-    console.error("[auth] Error type:", errorType);
+      console.error("[auth] Error type:", errorType);
+    },
   },
-},
 });

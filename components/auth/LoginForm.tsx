@@ -15,9 +15,9 @@ export function LoginForm({ registered }: LoginFormProps) {
     initialAuthFormState,
   );
   useEffect(() => {
-  if (state.status === "success") {
-    window.location.replace("/dashboard");
-  }
+    if (state.status === "success") {
+      window.location.replace("/dashboard");
+    }
   }, [state.status]);
   return (
     <form action={formAction} className="mt-6 space-y-5">
